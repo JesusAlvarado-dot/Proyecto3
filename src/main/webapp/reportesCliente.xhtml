@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head><title>Movimientos</title></h:head>
+<h:body>
+<h:form>
+    <p:panel header="Movimientos de la Cuenta Seleccionada">
+        <!-- Podrías poner un selector de cuenta aquí -->
+        <p:dataTable value="#{reportesController.movimientos}" var="m" paginator="true" rows="15">
+            <p:column headerText="Fecha">#{m.fecha}</p:column>
+            <p:column headerText="Monto">#{m.monto}</p:column>
+            <p:column headerText="Descripción">#{m.descripcion}</p:column>
+            <p:column headerText="Ref.">#{m.referencia}</p:column>
+        </p:dataTable>
+    </p:panel>
+</h:form>
+</h:body>
+</html>
+

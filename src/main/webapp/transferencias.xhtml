@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head><title>Transferencias</title></h:head>
+<h:body>
+<h:form>
+    <p:growl id="g" showDetail="true"/>
+    <p:panel header="Transferencia Interna">
+        <p:inputText value="#{transferenciasController.cuentaOrigen}" placeholder="Cuenta Origen"/>
+        <p:inputText value="#{transferenciasController.cuentaDestino}" placeholder="Cuenta Destino"/>
+        <p:inputNumber value="#{transferenciasController.monto}" symbol=" ₡" />
+        <p:inputText value="#{transferenciasController.descripcion}" placeholder="Descripción"/>
+        <p:commandButton value="Transferir" actionListener="#{transferenciasController.transferirInterna}" update="g"/>
+    </p:panel>
+    <p:panel header="Transferencia SINPE" style="margin-top:12px">
+        <p:inputText value="#{transferenciasController.cuentaOrigen}" placeholder="Cuenta Origen"/>
+        <p:inputText value="#{transferenciasController.ibanDestino}" placeholder="IBAN Destino"/>
+        <p:inputNumber value="#{transferenciasController.monto}" symbol=" ₡" />
+        <p:commandButton value="Enviar SINPE" actionListener="#{transferenciasController.transferirSinpe}" update="g"/>
+    </p:panel>
+</h:form>
+</h:body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head><title>Admin - Clientes</title></h:head>
+<h:body>
+<h:form>
+    <p:growl/>
+    <p:panel header="Crear Cliente">
+        <p:panelGrid columns="2">
+            <p:inputText value="#{adminController.nuevoCliente.identificacion}" placeholder="Identificación"/>
+            <p:inputText value="#{adminController.nuevoCliente.nombreCompleto}" placeholder="Nombre completo"/>
+        </p:panelGrid>
+        <p:commandButton value="Crear" actionListener="#{adminController.crearCliente}" update="tabla"/>
+    </p:panel>
+
+    <p:panel header="Listado" style="margin-top:12px">
+        <p:dataTable id="tabla" value="#{adminController.clientes}" var="c" paginator="true" rows="10">
+            <p:column headerText="ID">#{c.id}</p:column>
+            <p:column headerText="Identificación">#{c.identificacion}</p:column>
+            <p:column headerText="Nombre">#{c.nombreCompleto}</p:column>
+            <p:column headerText="KYC">#{c.kycVerificado ? '✓' : '✗'}</p:column>
+        </p:dataTable>
+    </p:panel>
+</h:form>
+</h:body>
+</html>
+
